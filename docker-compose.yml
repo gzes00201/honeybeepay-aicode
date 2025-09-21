@@ -1,0 +1,43 @@
+# Docker Compose 配置文件
+# 定義 HoneyBeePay 薪資管理系統的所有服務
+
+version: '3.8'
+
+services:
+  # PostgreSQL 資料庫服務
+  postgres:
+    image: postgres:14                    # 使用 PostgreSQL 14 版本
+    environment:
+      POSTGRES_DB: honeybeepay            # 資料庫名稱
+      POSTGRES_USER: postgres             # 資料庫用戶名
+      POSTGRES_PASSWORD: password         # 資料庫密碼
+    ports:
+      - "5432:5432"                       # 對外暴露 5432 端口
+    volumes:
+      - postgres_data:/var/lib/postgresql/data  # 持久化資料庫資料
+
+  # Golang 後端服務
+  backend:
+    build: ./backend                       # 從 backend 目錄建構
+    ports:
+      - "8080:8080"                       # 對外暴露 8080 端口
+    depends_on:
+      - postgres                          # 依賴於 postgres 服務
+    environment:
+      DB_HOST: postgres                   # 資料庫主機地址
+      DB_PORT: 5432                       # 資料庫端口
+      DB_NAME: honeybeepay                # 資料庫名稱
+      DB_USER: postgres                   # 資料庫用戶名
+      DB_PASSWORD: password               # 資料庫密碼
+
+  # Angular 前端服務
+  frontend:
+    build: ./frontend                      # 從 frontend 目錄建構
+    ports:
+      - "4200:4200"                       # 對外暴露 4200 端口
+    depends_on:
+      - backend                           # 依賴於 backend 服務
+
+# 持久化資料卷
+volumes:
+  postgres_data:                          # PostgreSQL 資料持久化

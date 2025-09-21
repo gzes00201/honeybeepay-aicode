@@ -1,0 +1,133 @@
+/* 儀表板主容器樣式 */
+.dashboard-container {
+  max-width: 1200px;        /* 最大寬度限制 */
+  margin: 0 auto;           /* 水平置中 */
+  padding: 20px;            /* 內邊距 */
+}
+
+/* 頁面標題樣式 */
+h1 {
+  text-align: center;       /* 文字置中 */
+  color: #333;              /* 深灰色文字 */
+  margin-bottom: 30px;      /* 底部邊距 */
+}
+
+/* 統計卡片容器樣式 */
+.cards-container {
+  display: grid;                                    /* 網格布局 */
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* 響應式網格 */
+  gap: 20px;                                        /* 卡片間距 */
+  margin-bottom: 40px;                              /* 底部邊距 */
+}
+
+/* 統計卡片樣式 */
+.dashboard-card {
+  text-align: center;       /* 文字置中 */
+  padding: 20px;           /* 內邊距 */
+}
+
+/* 統計數字樣式 */
+.stat-number {
+  font-size: 2.5em;         /* 大字體 */
+  font-weight: bold;       /* 粗體 */
+  color: #1976d2;          /* 藍色 */
+  margin-top: 10px;        /* 頂部邊距 */
+}
+
+/* 快速操作區域樣式 */
+.quick-actions {
+  text-align: center;      /* 文字置中 */
+}
+
+/* 操作按鈕容器樣式 */
+.action-buttons {
+  display: flex;           /* 彈性布局 */
+  gap: 20px;               /* 按鈕間距 */
+  justify-content: center; /* 水平置中 */
+  margin-top: 20px;        /* 頂部邊距 */
+}
+
+/* 操作按鈕樣式 */
+.action-buttons button {
+  padding: 15px 30px;      /* 按鈕內邊距 */
+  font-size: 16px;         /* 字體大小 */
+}
+
+/* 圖標樣式 */
+mat-icon {
+  margin-right: 8px;        /* 右邊距 */
+}
+
+/* 載入狀態樣式 */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.loading-container mat-spinner {
+  margin-bottom: 20px;
+}
+
+.loading-container p {
+  color: #666;
+  font-size: 16px;
+}
+
+/* 錯誤狀態樣式 */
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+  background-color: #ffebee;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+.error-container mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 16px;
+}
+
+.error-container p {
+  color: #d32f2f;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+/* 圖標測試樣式 */
+.icon-test {
+  margin: 20px 0;
+  padding: 20px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+}
+
+.icon-test h3 {
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.test-icons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.test-icons mat-icon {
+  font-size: 32px;
+  color: #1976d2;
+  border: 1px solid #ddd;
+  padding: 8px;
+  border-radius: 4px;
+  background-color: white;
+}

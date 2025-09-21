@@ -1,0 +1,17 @@
+<!-- 主應用程式容器 -->
+<div class="app-container">
+  <!-- 頂部導航欄 -->
+  <mat-toolbar color="primary">
+    <span>🐝 HoneyBeePay - 小蜜蜂薪資管理系統</span>
+    <span class="spacer"></span>
+    <!-- 導航按鈕 -->
+    <button mat-button routerLink="/employees">員工管理</button>
+    <button mat-button routerLink="/salaries">薪資管理</button>
+  </mat-toolbar>
+
+  <!-- 主要內容區域 -->
+  <div class="content">
+    <!-- Angular 路由出口，用於顯示不同頁面 -->
+    <router-outlet></router-outlet>
+  </div>
+</div>

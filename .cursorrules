@@ -1,0 +1,181 @@
+# HoneyBeePay - 小蜜蜂薪資管理系統 Cursor Rules
+
+## 專案概述
+這是一個現代化的薪資管理系統，使用 Golang 後端和 Angular 前端開發。
+
+### 技術棧
+- **後端**: Golang + Gin + GORM + PostgreSQL
+- **前端**: Angular 17+ + Angular Material + TypeScript + SCSS
+- **容器化**: Docker + Docker Compose
+- **開發工具**: Cursor IDE
+
+## 專案結構
+```
+HoneyBeePay/
+├── backend/                    # Golang 後端
+│   ├── controllers/           # API 控制器 (CRUD 操作)
+│   ├── models/               # 資料模型 (Employee, Salary)
+│   ├── routes/               # 路由設定
+│   ├── config/               # 配置檔案 (資料庫連接)
+│   ├── main.go               # 主程式入口
+│   ├── go.mod                # Go 模組依賴
+│   └── Dockerfile            # Docker 配置
+├── frontend/honeybeepay-frontend/  # Angular 前端
+│   ├── src/app/
+│   │   ├── components/       # Angular 組件 (Dashboard, EmployeeList, SalaryList)
+│   │   ├── services/         # API 服務 (ApiService)
+│   │   └── app.*            # 主應用程式
+│   ├── package.json         # Node.js 依賴
+│   └── Dockerfile           # Docker 配置
+├── scripts/                 # 開發腳本
+│   ├── dev-backend.sh       # 後端開發環境
+│   ├── dev-frontend.sh      # 前端開發環境
+│   ├── dev-full.sh          # 完整開發環境
+│   ├── dev-docker.sh        # Docker 測試環境
+│   └── stop.sh              # 停止服務
+├── docker-compose.yml       # Docker Compose 配置
+└── README.md               # 專案說明文件
+```
+
+## 核心業務模型
+
+### Employee (員工)
+```go
+type Employee struct {
+    ID         uint      `json:"id" gorm:"primaryKey"`
+    Name       string    `json:"name" gorm:"not null"`
+    Email      string    `json:"email" gorm:"unique;not null"`
+    Position   string    `json:"position"`
+    Department string    `json:"department"`
+    HireDate   time.Time `json:"hire_date"`
+    CreatedAt  time.Time `json:"created_at"`
+    UpdatedAt  time.Time `json:"updated_at"`
+    DeletedAt  gorm.DeletedAt `json:"deleted_at" gorm:"index"`
+}
+```
+
+### Salary (薪資)
+```go
+type Salary struct {
+    ID         uint      `json:"id" gorm:"primaryKey"`
+    EmployeeID uint      `json:"employee_id" gorm:"not null"`
+    Employee   Employee  `json:"employee" gorm:"foreignKey:EmployeeID"`
+    Amount     float64   `json:"amount" gorm:"not null"`
+    Currency   string    `json:"currency" gorm:"default:'TWD'"`
+    PayPeriod  string    `json:"pay_period"` // monthly, weekly, etc.
+    PayDate    time.Time `json:"pay_date"`
+    Status     string    `json:"status" gorm:"default:'pending'"` // pending, paid, cancelled
+    CreatedAt  time.Time `json:"created_at"`
+    UpdatedAt  time.Time `json:"updated_at"`
+    DeletedAt  gorm.DeletedAt `json:"deleted_at" gorm:"index"`
+}
+```
+
+## API 端點結構
+
+### 員工管理 API
+- `GET /api/v1/employees` - 獲取所有員工
+- `GET /api/v1/employees/:id` - 獲取特定員工
+- `POST /api/v1/employees` - 創建員工
+- `PUT /api/v1/employees/:id` - 更新員工
+- `DELETE /api/v1/employees/:id` - 刪除員工
+
+### 薪資管理 API
+- `GET /api/v1/salaries` - 獲取所有薪資記錄
+- `GET /api/v1/salaries/:id` - 獲取特定薪資記錄
+- `POST /api/v1/salaries` - 創建薪資記錄
+- `PUT /api/v1/salaries/:id` - 更新薪資記錄
+- `DELETE /api/v1/salaries/:id` - 刪除薪資記錄
+
+### 系統 API
+- `GET /api/v1/health` - 健康檢查
+
+## 前端組件結構
+
+### 主要組件
+- `DashboardComponent` - 儀表板 (統計資訊)
+- `EmployeeListComponent` - 員工列表管理
+- `SalaryListComponent` - 薪資記錄管理
+
+### 服務
+- `ApiService` - HTTP API 調用服務
+
+## 開發規範
+
+### 後端開發規範
+1. **控制器**: 所有 API 邏輯放在 `controllers/` 目錄
+2. **模型**: 資料模型定義在 `models/` 目錄
+3. **路由**: API 路由定義在 `routes/routes.go`
+4. **錯誤處理**: 使用統一的 JSON 錯誤回應格式
+5. **資料庫**: 使用 GORM 進行 ORM 操作
+6. **環境變數**: 使用 `.env` 檔案管理配置
+
+### 前端開發規範
+1. **組件**: 使用 Angular 獨立組件 (standalone components)
+2. **樣式**: 使用 SCSS 和 Angular Material 設計系統
+3. **服務**: HTTP 請求統一通過 `ApiService` 處理
+4. **路由**: 使用 Angular Router 進行頁面導航
+5. **響應式**: 支援桌面和行動裝置
+6. **國際化**: 支援中文介面
+
+### 代碼風格
+1. **命名**: 使用有意義的變數和函數名稱
+2. **註釋**: 重要邏輯添加中文註釋
+3. **格式化**: 使用 Go fmt 和 Angular Prettier
+4. **錯誤處理**: 適當的錯誤處理和用戶提示
+
+## 開發工作流程
+
+### 啟動開發環境
+```bash
+# 推薦方式: 混合開發模式
+./scripts/dev-backend.sh    # 終端 1: 後端開發
+./scripts/dev-frontend.sh   # 終端 2: 前端開發
+
+# 或使用完整環境
+./scripts/dev-full.sh
+```
+
+### 開發新功能流程
+1. 在 `models/` 中定義資料模型
+2. 在 `controllers/` 中實現 API 邏輯
+3. 在 `routes/` 中註冊路由
+4. 在前端 `services/` 中添加 API 調用
+5. 在前端 `components/` 中實現 UI
+6. 測試功能完整性
+
+### 測試和除錯
+- 後端: 使用 `go test` 和 Postman/curl 測試 API
+- 前端: 使用瀏覽器開發者工具和 Angular DevTools
+- 資料庫: 使用 `docker-compose exec postgres psql` 直接查詢
+
+## 部署和生產環境
+- 使用 Docker Compose 進行容器化部署
+- 環境變數通過 `.env` 檔案管理
+- 支援水平擴展和負載均衡
+
+## 注意事項
+1. 所有 API 回應使用統一的 JSON 格式
+2. 前端組件使用 Angular Material 保持一致性
+3. 資料庫操作使用 GORM 的軟刪除功能
+4. 開發時使用熱重載提高效率
+5. 生產環境需要適當的錯誤處理和日誌記錄
+
+## 常用指令
+```bash
+# 開發環境
+./scripts/dev-backend.sh    # 後端開發
+./scripts/dev-frontend.sh   # 前端開發
+./scripts/dev-full.sh       # 完整環境
+./scripts/stop.sh           # 停止服務
+
+# Docker 管理
+docker-compose up -d        # 啟動所有服務
+docker-compose down         # 停止所有服務
+docker-compose logs -f      # 查看日誌
+
+# 資料庫操作
+docker-compose exec postgres psql -U postgres -d honeybeepay
+```
+
+這個專案遵循現代 Web 開發最佳實踐，使用微服務架構和容器化部署，適合團隊協作和持續集成。

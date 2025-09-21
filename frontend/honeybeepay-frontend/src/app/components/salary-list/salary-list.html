@@ -1,0 +1,53 @@
+<div class="salary-container">
+  <div class="header">
+    <h1>薪資管理</h1>
+    <button mat-raised-button color="primary" (click)="addSalary()">
+      <mat-icon>add</mat-icon>
+      新增薪資記錄
+    </button>
+  </div>
+
+  <mat-table [dataSource]="salaries" class="salary-table">
+    <ng-container matColumnDef="employee">
+      <mat-header-cell *matHeaderCellDef>員工</mat-header-cell>
+      <mat-cell *matCellDef="let salary">{{ salary.employee?.name }}</mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="amount">
+      <mat-header-cell *matHeaderCellDef>金額</mat-header-cell>
+      <mat-cell *matCellDef="let salary">${{ salary.amount | number:'1.0-0' }}</mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="pay_period">
+      <mat-header-cell *matHeaderCellDef>支付週期</mat-header-cell>
+      <mat-cell *matCellDef="let salary">{{ salary.pay_period }}</mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="pay_date">
+      <mat-header-cell *matHeaderCellDef>支付日期</mat-header-cell>
+      <mat-cell *matCellDef="let salary">{{ salary.pay_date | date:'yyyy-MM-dd' }}</mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="status">
+      <mat-header-cell *matHeaderCellDef>狀態</mat-header-cell>
+      <mat-cell *matCellDef="let salary">
+        <span [class]="'status-' + salary.status">{{ getStatusText(salary.status) }}</span>
+      </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <mat-header-cell *matHeaderCellDef>操作</mat-header-cell>
+      <mat-cell *matCellDef="let salary">
+        <button mat-icon-button (click)="editSalary(salary)">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" (click)="deleteSalary(salary)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </mat-cell>
+    </ng-container>
+
+    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+    <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+  </mat-table>
+</div>

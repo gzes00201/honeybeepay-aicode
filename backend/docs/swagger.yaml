@@ -1,0 +1,513 @@
+openapi: 3.0.3
+info:
+  title: HoneyBeePay API
+  description: 🐝 小蜜蜂薪資管理系統 API
+  version: 1.0.0
+  contact:
+    name: HoneyBeePay API Support
+    email: support@honeybee.com
+
+servers:
+  - url: http://localhost:8080/api/v1
+    description: 開發環境
+
+tags:
+  - name: System
+    description: 系統相關操作
+  - name: Employees
+    description: 員工管理
+  - name: Salaries
+    description: 薪資管理
+
+paths:
+  /health:
+    get:
+      tags: [System]
+      summary: 健康檢查
+      description: 檢查 API 服務是否正常運行
+      responses:
+        '200':
+          description: 服務正常
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "ok"
+                  message:
+                    type: string
+                    example: "HoneyBeePay API 服務運行正常"
+
+  /employees:
+    get:
+      tags: [Employees]
+      summary: 獲取所有員工
+      description: 獲取系統中所有員工的列表
+      responses:
+        '200':
+          description: 成功獲取員工列表
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Employee'
+
+    post:
+      tags: [Employees]
+      summary: 創建新員工
+      description: 創建一個新的員工記錄
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmployeeCreate'
+            example:
+              name: "新員工"
+              email: "new.employee@honeybee.com"
+              position: "軟體工程師"
+              department: "技術部"
+              hire_date: "2024-01-01T00:00:00Z"
+      responses:
+        '201':
+          description: 員工創建成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Employee'
+
+  /employees/{id}:
+    get:
+      tags: [Employees]
+      summary: 獲取特定員工
+      description: 根據員工 ID 獲取特定員工的詳細資訊
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: 員工 ID
+          schema:
+            type: integer
+            example: 1
+      responses:
+        '200':
+          description: 成功獲取員工資訊
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Employee'
+
+    put:
+      tags: [Employees]
+      summary: 更新員工資訊
+      description: 更新指定員工的資訊
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: 員工 ID
+          schema:
+            type: integer
+            example: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmployeeUpdate'
+      responses:
+        '200':
+          description: 員工資訊更新成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Employee'
+
+    delete:
+      tags: [Employees]
+      summary: 刪除員工
+      description: 軟刪除指定的員工記錄
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: 員工 ID
+          schema:
+            type: integer
+            example: 1
+      responses:
+        '200':
+          description: 員工刪除成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "員工刪除成功"
+
+  /salaries:
+    get:
+      tags: [Salaries]
+      summary: 獲取所有薪資記錄
+      description: 獲取系統中所有薪資記錄的列表
+      responses:
+        '200':
+          description: 成功獲取薪資記錄列表
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Salary'
+
+    post:
+      tags: [Salaries]
+      summary: 創建新薪資記錄
+      description: 創建一個新的薪資記錄
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SalaryCreate'
+            example:
+              employee_id: 1
+              amount: 55000
+              currency: "TWD"
+              pay_period: "monthly"
+              pay_date: "2024-01-31T00:00:00Z"
+              status: "pending"
+      responses:
+        '201':
+          description: 薪資記錄創建成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Salary'
+
+  /salaries/{id}:
+    get:
+      tags: [Salaries]
+      summary: 獲取特定薪資記錄
+      description: 根據薪資記錄 ID 獲取特定薪資記錄的詳細資訊
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: 薪資記錄 ID
+          schema:
+            type: integer
+            example: 1
+      responses:
+        '200':
+          description: 成功獲取薪資記錄資訊
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Salary'
+
+    put:
+      tags: [Salaries]
+      summary: 更新薪資記錄
+      description: 更新指定薪資記錄的資訊
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: 薪資記錄 ID
+          schema:
+            type: integer
+            example: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SalaryUpdate'
+      responses:
+        '200':
+          description: 薪資記錄更新成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Salary'
+
+    delete:
+      tags: [Salaries]
+      summary: 刪除薪資記錄
+      description: 軟刪除指定的薪資記錄
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: 薪資記錄 ID
+          schema:
+            type: integer
+            example: 1
+      responses:
+        '200':
+          description: 薪資記錄刪除成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "薪資記錄刪除成功"
+
+components:
+  schemas:
+    Employee:
+      type: object
+      required: [id, name, email, created_at, updated_at]
+      properties:
+        id:
+          type: integer
+          description: 員工唯一識別碼
+          example: 1
+        name:
+          type: string
+          description: 員工姓名
+          example: "張小明"
+        email:
+          type: string
+          format: email
+          description: 員工電子郵件地址
+          example: "zhang.xiaoming@honeybee.com"
+        position:
+          type: string
+          description: 員工職位
+          example: "軟體工程師"
+        department:
+          type: string
+          description: 員工所屬部門
+          example: "技術部"
+        hire_date:
+          type: string
+          format: date-time
+          description: 員工入職日期
+          example: "2023-01-15T00:00:00Z"
+        created_at:
+          type: string
+          format: date-time
+          description: 記錄創建時間
+          example: "2024-01-01T00:00:00Z"
+        updated_at:
+          type: string
+          format: date-time
+          description: 記錄最後更新時間
+          example: "2024-01-01T00:00:00Z"
+        deleted_at:
+          type: string
+          format: date-time
+          nullable: true
+          description: 軟刪除時間戳
+          example: null
+
+    EmployeeCreate:
+      type: object
+      required: [name, email]
+      properties:
+        name:
+          type: string
+          description: 員工姓名
+          example: "新員工"
+        email:
+          type: string
+          format: email
+          description: 員工電子郵件地址
+          example: "new.employee@honeybee.com"
+        position:
+          type: string
+          description: 員工職位
+          example: "軟體工程師"
+        department:
+          type: string
+          description: 員工所屬部門
+          example: "技術部"
+        hire_date:
+          type: string
+          format: date-time
+          description: 員工入職日期
+          example: "2024-01-01T00:00:00Z"
+
+    EmployeeUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          description: 員工姓名
+          example: "張小明 (更新)"
+        email:
+          type: string
+          format: email
+          description: 員工電子郵件地址
+          example: "zhang.xiaoming@honeybee.com"
+        position:
+          type: string
+          description: 員工職位
+          example: "資深軟體工程師"
+        department:
+          type: string
+          description: 員工所屬部門
+          example: "技術部"
+        hire_date:
+          type: string
+          format: date-time
+          description: 員工入職日期
+          example: "2023-01-15T00:00:00Z"
+
+    Salary:
+      type: object
+      required: [id, employee_id, amount, currency, created_at, updated_at]
+      properties:
+        id:
+          type: integer
+          description: 薪資記錄唯一識別碼
+          example: 1
+        employee_id:
+          type: integer
+          description: 關聯的員工 ID
+          example: 1
+        employee:
+          $ref: '#/components/schemas/Employee'
+        amount:
+          type: number
+          format: float
+          description: 薪資金額
+          example: 55000
+        currency:
+          type: string
+          description: 貨幣單位
+          enum: ["TWD", "USD", "EUR", "JPY"]
+          example: "TWD"
+        pay_period:
+          type: string
+          description: 支付週期
+          enum: ["monthly", "weekly", "daily", "hourly"]
+          example: "monthly"
+        pay_date:
+          type: string
+          format: date-time
+          description: 支付日期
+          example: "2024-01-31T00:00:00Z"
+        status:
+          type: string
+          description: 支付狀態
+          enum: ["pending", "paid", "cancelled"]
+          example: "paid"
+        created_at:
+          type: string
+          format: date-time
+          description: 記錄創建時間
+          example: "2024-01-01T00:00:00Z"
+        updated_at:
+          type: string
+          format: date-time
+          description: 記錄最後更新時間
+          example: "2024-01-01T00:00:00Z"
+        deleted_at:
+          type: string
+          format: date-time
+          nullable: true
+          description: 軟刪除時間戳
+          example: null
+
+    SalaryCreate:
+      type: object
+      required: [employee_id, amount]
+      properties:
+        employee_id:
+          type: integer
+          description: 關聯的員工 ID
+          example: 1
+        amount:
+          type: number
+          format: float
+          description: 薪資金額
+          example: 55000
+        currency:
+          type: string
+          description: 貨幣單位
+          enum: ["TWD", "USD", "EUR", "JPY"]
+          default: "TWD"
+          example: "TWD"
+        pay_period:
+          type: string
+          description: 支付週期
+          enum: ["monthly", "weekly", "daily", "hourly"]
+          example: "monthly"
+        pay_date:
+          type: string
+          format: date-time
+          description: 支付日期
+          example: "2024-01-31T00:00:00Z"
+        status:
+          type: string
+          description: 支付狀態
+          enum: ["pending", "paid", "cancelled"]
+          default: "pending"
+          example: "pending"
+
+    SalaryUpdate:
+      type: object
+      properties:
+        employee_id:
+          type: integer
+          description: 關聯的員工 ID
+          example: 1
+        amount:
+          type: number
+          format: float
+          description: 薪資金額
+          example: 60000
+        currency:
+          type: string
+          description: 貨幣單位
+          enum: ["TWD", "USD", "EUR", "JPY"]
+          example: "TWD"
+        pay_period:
+          type: string
+          description: 支付週期
+          enum: ["monthly", "weekly", "daily", "hourly"]
+          example: "monthly"
+        pay_date:
+          type: string
+          format: date-time
+          description: 支付日期
+          example: "2024-01-31T00:00:00Z"
+        status:
+          type: string
+          description: 支付狀態
+          enum: ["pending", "paid", "cancelled"]
+          example: "paid"

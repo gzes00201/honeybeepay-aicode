@@ -1,0 +1,94 @@
+<!-- 儀表板主容器 -->
+<div class="dashboard-container">
+  <!-- 頁面標題 -->
+  <h1>🐝 小蜜蜂薪資管理系統</h1>
+  
+  <!-- 圖標測試區域 -->
+  <div class="icon-test" *ngIf="!isLoading && !hasError">
+    <h3>圖標測試：</h3>
+    <div class="test-icons">
+      <mat-icon>home</mat-icon>
+      <mat-icon>people</mat-icon>
+      <mat-icon>attach_money</mat-icon>
+      <mat-icon>refresh</mat-icon>
+      <mat-icon>add</mat-icon>
+      <mat-icon>edit</mat-icon>
+      <mat-icon>delete</mat-icon>
+      <mat-icon>error</mat-icon>
+    </div>
+  </div>
+  
+  <!-- 載入狀態 -->
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-spinner></mat-spinner>
+    <p>正在載入數據...</p>
+  </div>
+
+  <!-- 錯誤狀態 -->
+  <div *ngIf="hasError && !isLoading" class="error-container">
+    <mat-icon color="warn">error</mat-icon>
+    <p>載入數據失敗，請檢查網路連接或稍後再試</p>
+    <button mat-raised-button color="primary" (click)="refreshData()">
+      <mat-icon>refresh</mat-icon>
+      重新載入
+    </button>
+  </div>
+
+  <!-- 正常內容 -->
+  <div *ngIf="!isLoading && !hasError">
+    <!-- 統計卡片容器 -->
+    <div class="cards-container">
+      <!-- 員工總數卡片 -->
+      <mat-card class="dashboard-card">
+        <mat-card-header>
+          <mat-card-title>員工總數</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="stat-number">{{ employeeCount }}</div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- 本月薪資總額卡片 -->
+      <mat-card class="dashboard-card">
+        <mat-card-header>
+          <mat-card-title>本月薪資總額</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="stat-number">${{ totalSalary | number:'1.0-0' }}</div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- 待處理薪資卡片 -->
+      <mat-card class="dashboard-card">
+        <mat-card-header>
+          <mat-card-title>待處理薪資</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="stat-number">{{ pendingSalaries }}</div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- 快速操作區域 -->
+    <div class="quick-actions">
+      <h2>快速操作</h2>
+      <div class="action-buttons">
+        <!-- 員工管理按鈕 -->
+        <button mat-raised-button color="primary" routerLink="/employees">
+          <mat-icon>people</mat-icon>
+          管理員工
+        </button>
+        <!-- 薪資管理按鈕 -->
+        <button mat-raised-button color="accent" routerLink="/salaries">
+          <mat-icon>attach_money</mat-icon>
+          管理薪資
+        </button>
+        <!-- 重新載入按鈕 -->
+        <button mat-raised-button (click)="refreshData()">
+          <mat-icon>refresh</mat-icon>
+          重新載入
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,93 @@
+<!-- 員工管理主容器 -->
+<div class="employee-container">
+  <!-- 頁面標題和操作按鈕 -->
+  <div class="header">
+    <h1>員工管理</h1>
+    <div class="header-actions">
+      <button mat-raised-button (click)="refreshEmployees()">
+        <mat-icon>refresh</mat-icon>
+        重新載入
+      </button>
+      <button mat-raised-button color="primary" (click)="addEmployee()">
+        <mat-icon>add</mat-icon>
+        新增員工
+      </button>
+    </div>
+  </div>
+
+  <!-- 載入狀態 -->
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-spinner></mat-spinner>
+    <p>正在載入員工資料...</p>
+  </div>
+
+  <!-- 錯誤狀態 -->
+  <div *ngIf="hasError && !isLoading" class="error-container">
+    <mat-icon color="warn">error</mat-icon>
+    <p>載入員工資料失敗，請檢查網路連接或稍後再試</p>
+    <button mat-raised-button color="primary" (click)="refreshEmployees()">
+      <mat-icon>refresh</mat-icon>
+      重新載入
+    </button>
+  </div>
+
+  <!-- 正常內容 -->
+  <div *ngIf="!isLoading && !hasError">
+    <!-- 員工資料表格 -->
+    <mat-table [dataSource]="employees" class="employee-table">
+      <!-- 姓名欄位 -->
+      <ng-container matColumnDef="name">
+        <mat-header-cell *matHeaderCellDef>姓名</mat-header-cell>
+        <mat-cell *matCellDef="let employee">{{ employee.name }}</mat-cell>
+      </ng-container>
+
+      <!-- 電子郵件欄位 -->
+      <ng-container matColumnDef="email">
+        <mat-header-cell *matHeaderCellDef>電子郵件</mat-header-cell>
+        <mat-cell *matCellDef="let employee">{{ employee.email }}</mat-cell>
+      </ng-container>
+
+      <!-- 職位欄位 -->
+      <ng-container matColumnDef="position">
+        <mat-header-cell *matHeaderCellDef>職位</mat-header-cell>
+        <mat-cell *matCellDef="let employee">{{ employee.position }}</mat-cell>
+      </ng-container>
+
+      <!-- 部門欄位 -->
+      <ng-container matColumnDef="department">
+        <mat-header-cell *matHeaderCellDef>部門</mat-header-cell>
+        <mat-cell *matCellDef="let employee">{{ employee.department }}</mat-cell>
+      </ng-container>
+
+      <!-- 操作欄位 -->
+      <ng-container matColumnDef="actions">
+        <mat-header-cell *matHeaderCellDef>操作</mat-header-cell>
+        <mat-cell *matCellDef="let employee">
+          <!-- 編輯按鈕 -->
+          <button mat-icon-button (click)="editEmployee(employee)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <!-- 刪除按鈕 -->
+          <button mat-icon-button color="warn" (click)="deleteEmployee(employee)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </mat-cell>
+      </ng-container>
+
+      <!-- 表格標題行 -->
+      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+      <!-- 表格資料行 -->
+      <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+    </mat-table>
+
+    <!-- 空資料狀態 -->
+    <div *ngIf="employees.length === 0" class="empty-state">
+      <mat-icon>people_outline</mat-icon>
+      <p>目前沒有員工資料</p>
+      <button mat-raised-button color="primary" (click)="addEmployee()">
+        <mat-icon>add</mat-icon>
+        新增第一個員工
+      </button>
+    </div>
+  </div>
+</div>

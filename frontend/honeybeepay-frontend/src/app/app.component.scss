@@ -1,0 +1,23 @@
+/* 主應用程式容器樣式 */
+.app-container {
+  height: 100vh;           /* 全螢幕高度 */
+  display: flex;           /* 彈性布局 */
+  flex-direction: column;  /* 垂直排列 */
+}
+
+/* 導航欄間距填充器 */
+.spacer {
+  flex: 1 1 auto;         /* 自動填充剩餘空間 */
+}
+
+/* 主要內容區域樣式 */
+.content {
+  flex: 1;                 /* 佔據剩餘空間 */
+  padding: 20px;           /* 內邊距 */
+  background-color: #f5f5f5; /* 淺灰色背景 */
+}
+
+/* 導航欄陰影效果 */
+mat-toolbar {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* 底部陰影 */
+}

@@ -1,0 +1,26 @@
+<!-- HoneyBeePay 小蜜蜂薪資管理系統 -->
+<div class="app-container">
+  <header class="app-header">
+    <div class="header-content">
+      <h1 class="app-title">
+        <a routerLink="/dashboard">
+        <span class="bee-icon">🐝</span>
+        HoneyBeePay
+        </a>
+      </h1>
+      <nav class="app-nav">
+        <a routerLink="/dashboard" routerLinkActive="active">儀表板</a>
+        <a routerLink="/employees" routerLinkActive="active">員工管理</a>
+        <a routerLink="/salaries" routerLinkActive="active">薪資管理</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <router-outlet />
+</main>
+
+  <footer class="app-footer">
+    <p>&copy; 2024 HoneyBeePay - 小蜜蜂薪資管理系統</p>
+  </footer>
+</div>
