@@ -74,6 +74,7 @@ export class EmployeeListComponent implements OnInit {
   addEmployee() {
     // TODO: 實現新增員工功能 - 可以打開對話框
     this.showMessage('新增員工功能開發中...', 'info');
+
   }
 
   // 編輯員工
