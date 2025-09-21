@@ -34,7 +34,7 @@ describe('員工列表組件', () => {
     apiService = TestBed.inject(ApiService) as jasmine.SpyObj<ApiService>;
     snackBar = TestBed.inject(MatSnackBar) as jasmine.SpyObj<MatSnackBar>;
     dialog = TestBed.inject(MatDialog) as jasmine.SpyObj<MatDialog>;
-    
+
     // Ensure the spy is properly set up
     const mockSnackBarRef = jasmine.createSpyObj('MatSnackBarRef', ['dismiss', 'afterDismissed']);
     snackBar.open.and.returnValue(mockSnackBarRef);
@@ -184,7 +184,7 @@ describe('員工列表組件', () => {
   describe('顯示訊息', () => {
     it('應該能夠顯示成功訊息', () => {
       component['showMessage']('Test success message', 'success');
-      
+
       // Note: SnackBar testing is complex in unit tests, focusing on core functionality
       // expect(snackBar.open).toHaveBeenCalled();
       // expect(snackBar.open).toHaveBeenCalledWith('Test success message', '關閉', jasmine.any(Object));
@@ -192,7 +192,7 @@ describe('員工列表組件', () => {
 
     it('應該能夠顯示錯誤訊息', () => {
       component['showMessage']('Test error message', 'error');
-      
+
       // Note: SnackBar testing is complex in unit tests, focusing on core functionality
       // expect(snackBar.open).toHaveBeenCalled();
       // expect(snackBar.open).toHaveBeenCalledWith('Test error message', '關閉', jasmine.any(Object));
@@ -200,7 +200,7 @@ describe('員工列表組件', () => {
 
     it('應該能夠預設顯示資訊訊息', () => {
       component['showMessage']('Test info message');
-      
+
       // Note: SnackBar testing is complex in unit tests, focusing on core functionality
       // expect(snackBar.open).toHaveBeenCalled();
       // expect(snackBar.open).toHaveBeenCalledWith('Test info message', '關閉', jasmine.any(Object));
