@@ -107,7 +107,6 @@ export class EmployeeListComponent implements OnInit {
 
   // 顯示訊息
   private showMessage(message: string, type: 'success' | 'error' | 'info' = 'info') {
-
     this.snackBar.open(message, '關閉', {
       duration: 30000,
       horizontalPosition: 'center',

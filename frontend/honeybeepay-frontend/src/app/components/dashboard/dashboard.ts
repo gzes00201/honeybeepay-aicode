@@ -5,6 +5,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { RouterModule } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
 import { ApiService } from '../../services/api';
 
 // 儀表板組件
@@ -56,7 +57,7 @@ export class DashboardComponent implements OnInit {
   // 載入員工總數
   private async loadEmployeeCount(): Promise<void> {
     try {
-      const response = await this.apiService.getEmployees().toPromise();
+      const response = await firstValueFrom(this.apiService.getEmployees());
       this.employeeCount = response?.data?.length || 0;
     } catch (error) {
       console.error('載入員工數據失敗:', error);
@@ -67,7 +68,7 @@ export class DashboardComponent implements OnInit {
   // 載入薪資數據
   private async loadSalaryData(): Promise<void> {
     try {
-      const response = await this.apiService.getSalaries().toPromise();
+      const response = await firstValueFrom(this.apiService.getSalaries());
       const salaries = response?.data || [];
       
       // 計算本月薪資總額
