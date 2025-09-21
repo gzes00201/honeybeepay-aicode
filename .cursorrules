@@ -34,6 +34,10 @@ HoneyBeePay/
 │   ├── dev-docker.sh        # Docker 測試環境
 │   └── stop.sh              # 停止服務
 ├── docker-compose.yml       # Docker Compose 配置
+├── .cursor/                 # Cursor 配置
+│   └── rules/              # 分離的規則檔案
+│       ├── backend/        # 後端開發規範
+│       └── frontend/       # 前端開發規範
 └── README.md               # 專案說明文件
 ```
 
@@ -100,30 +104,6 @@ type Salary struct {
 ### 服務
 - `ApiService` - HTTP API 調用服務
 
-## 開發規範
-
-### 後端開發規範
-1. **控制器**: 所有 API 邏輯放在 `controllers/` 目錄
-2. **模型**: 資料模型定義在 `models/` 目錄
-3. **路由**: API 路由定義在 `routes/routes.go`
-4. **錯誤處理**: 使用統一的 JSON 錯誤回應格式
-5. **資料庫**: 使用 GORM 進行 ORM 操作
-6. **環境變數**: 使用 `.env` 檔案管理配置
-
-### 前端開發規範
-1. **組件**: 使用 Angular 獨立組件 (standalone components)
-2. **樣式**: 使用 SCSS 和 Angular Material 設計系統
-3. **服務**: HTTP 請求統一通過 `ApiService` 處理
-4. **路由**: 使用 Angular Router 進行頁面導航
-5. **響應式**: 支援桌面和行動裝置
-6. **國際化**: 支援中文介面
-
-### 代碼風格
-1. **命名**: 使用有意義的變數和函數名稱
-2. **註釋**: 重要邏輯添加中文註釋
-3. **格式化**: 使用 Go fmt 和 Angular Prettier
-4. **錯誤處理**: 適當的錯誤處理和用戶提示
-
 ## 開發工作流程
 
 ### 啟動開發環境
@@ -145,9 +125,31 @@ type Salary struct {
 6. 測試功能完整性
 
 ### 測試和除錯
-- 後端: 使用 `go test` 和 Postman/curl 測試 API
+- 後端: 使用 `make test-clean` 進行測試 (標準測試命令)
 - 前端: 使用瀏覽器開發者工具和 Angular DevTools
 - 資料庫: 使用 `docker-compose exec postgres psql` 直接查詢
+
+## 分離的開發規範
+
+### 後端開發規範
+詳細的後端開發規範請參考：`.cursor/rules/backend/backend.md`
+
+包含：
+- Golang 開發規範
+- Gin 框架使用規範
+- GORM 資料庫操作規範
+- API 設計規範
+- 測試規範
+
+### 前端開發規範
+詳細的前端開發規範請參考：`.cursor/rules/frontend/frontend.md`
+
+包含：
+- Angular 開發規範
+- TypeScript 編碼規範
+- SCSS 樣式規範
+- Angular Material 使用規範
+- 組件設計規範
 
 ## 部署和生產環境
 - 使用 Docker Compose 進行容器化部署
@@ -169,6 +171,11 @@ type Salary struct {
 ./scripts/dev-full.sh       # 完整環境
 ./scripts/stop.sh           # 停止服務
 
+# 測試命令
+make test-clean             # 後端測試 (標準命令)
+make test-coverage          # 後端測試 (含覆蓋率)
+make test-report            # 生成測試報告
+
 # Docker 管理
 docker-compose up -d        # 啟動所有服務
 docker-compose down         # 停止所有服務
@@ -179,3 +186,16 @@ docker-compose exec postgres psql -U postgres -d honeybeepay
 ```
 
 這個專案遵循現代 Web 開發最佳實踐，使用微服務架構和容器化部署，適合團隊協作和持續集成。
+
+## 規則檔案結構
+
+```
+.cursor/
+└── rules/
+    ├── backend/
+    │   └── backend.md      # 後端開發規範
+    └── frontend/
+        └── frontend.md     # 前端開發規範
+```
+
+每個規則檔案都包含詳細的開發規範、最佳實踐和常用指令，方便團隊成員快速查找和遵循。

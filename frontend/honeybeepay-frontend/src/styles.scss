@@ -1,7 +1,39 @@
 /* You can add global styles to this file, and also import other style files */
 
+/* Angular Material CSS 變數定義 */
+:root {
+  /* Snackbar 相關變數 */
+  --mat-snack-bar-container-color: #f5f5f5;
+  --mat-snack-bar-supporting-text-color: #666666;
+  --mat-snack-bar-supporting-text-font: 14px 'Roboto', 'Helvetica Neue', sans-serif;
+  --mat-snack-bar-supporting-text-line-height: 20px;
+  --mat-snack-bar-supporting-text-size: 14px;
+  --mat-snack-bar-supporting-text-tracking: 0.25px;
+  --mat-snack-bar-supporting-text-weight: 400;
+
+  /* 其他常用的 Material 變數 */
+  --mat-sys-inverse-on-surface: #ffffff;
+  --mat-sys-surface: #ffffff;
+  --mat-sys-on-surface: #000000;
+  --mat-sys-primary: #1976d2;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-secondary: #03dac6;
+  --mat-sys-on-secondary: #000000;
+  --mat-sys-error: #b00020;
+  --mat-sys-on-error: #ffffff;
+
+  /* 字體變數 */
+  --mat-sys-typescale-body-large-font: 16px 'Roboto', 'Helvetica Neue', sans-serif;
+  --mat-sys-typescale-body-medium-font: 14px 'Roboto', 'Helvetica Neue', sans-serif;
+  --mat-sys-typescale-body-small-font: 12px 'Roboto', 'Helvetica Neue', sans-serif;
+}
+
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+/* Material Icons 字體導入 */
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap');
 
 /* Material Icons 樣式配置 */
 .material-icons {
